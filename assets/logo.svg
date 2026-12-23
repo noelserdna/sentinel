@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="t">
+  <title id="t">Sentinel: a watchtower with one open eye</title>
+  <rect width="128" height="128" rx="26" fill="#2A1846"/>
+  <!-- scan rays -->
+  <path d="M30 47 L14 41 M30 55 L12 55 M98 47 L114 41 M98 55 L116 55" stroke="#C8F03C" stroke-width="5" stroke-linecap="round"/>
+  <!-- roof -->
+  <path d="M32 40 L64 18 L96 40 Z" fill="#EEEAF7"/>
+  <!-- lookout cabin -->
+  <rect x="38" y="40" width="52" height="26" fill="#EEEAF7"/>
+  <rect x="45" y="46" width="38" height="14" rx="3" fill="#2A1846"/>
+  <!-- the eye -->
+  <circle cx="64" cy="53" r="5" fill="#C8F03C"/>
+  <!-- platform -->
+  <rect x="30" y="66" width="68" height="7" rx="2" fill="#EEEAF7"/>
+  <!-- legs and bracing -->
+  <path d="M42 73 L34 108 M86 73 L94 108 M41 78 L91 103 M87 78 L37 103 M39 91 L89 91" stroke="#EEEAF7" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <!-- ground -->
+  <rect x="24" y="106" width="80" height="6" rx="3" fill="#C8F03C"/>
+</svg>

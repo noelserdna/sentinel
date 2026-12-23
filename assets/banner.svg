@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-labelledby="t">
+  <title id="t">Sentinel: tiny models that stand guard over vaults and pools, on-ledger</title>
+  <rect width="1280" height="320" fill="#1B0F30"/>
+  <!-- faint watch grid -->
+  <path d="M0 80 H1280 M0 160 H1280 M0 240 H1280" stroke="#2A1846" stroke-width="2"/>
+  <!-- logo -->
+  <g transform="translate(72 64) scale(1.5)">
+    <rect width="128" height="128" rx="26" fill="#2A1846"/>
+    <path d="M30 47 L14 41 M30 55 L12 55 M98 47 L114 41 M98 55 L116 55" stroke="#C8F03C" stroke-width="5" stroke-linecap="round"/>
+    <path d="M32 40 L64 18 L96 40 Z" fill="#EEEAF7"/>
+    <rect x="38" y="40" width="52" height="26" fill="#EEEAF7"/>
+    <rect x="45" y="46" width="38" height="14" rx="3" fill="#2A1846"/>
+    <circle cx="64" cy="53" r="5" fill="#C8F03C"/>
+    <rect x="30" y="66" width="68" height="7" rx="2" fill="#EEEAF7"/>
+    <path d="M42 73 L34 108 M86 73 L94 108 M41 78 L91 103 M87 78 L37 103 M39 91 L89 91" stroke="#EEEAF7" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <rect x="24" y="106" width="80" height="6" rx="3" fill="#C8F03C"/>
+  </g>
+  <text x="330" y="140" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="88" font-weight="800" fill="#EEEAF7" letter-spacing="2">Sentinel</text>
+  <text x="334" y="190" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="600" fill="#C8F03C">Tiny models that stand guard over vaults and pools, on-ledger.</text>
+  <!-- three guards -->
+  <g font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="20" fill="#EEEAF7">
+    <rect x="334" y="222" width="104" height="40" rx="8" fill="none" stroke="#9A8CC6" stroke-width="2"/>
+    <text x="358" y="249">rule</text>
+    <rect x="452" y="222" width="116" height="40" rx="8" fill="none" stroke="#9A8CC6" stroke-width="2"/>
+    <text x="476" y="249">model</text>
+    <rect x="582" y="222" width="150" height="40" rx="8" fill="#C8F03C"/>
+    <text x="602" y="249" fill="#1B0F30">drawdown</text>
+    <text x="756" y="249" fill="#9A8CC6">holds, never rejects</text>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+[package]
+name = "guard-data"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.92"
+description = "Read-only mainnet history -> firewall features (same code as the contract), and integer scoring"
+
+[dependencies]
+tinymodel = { path = "../../crates/tinymodel" }
+ureq = { version = "2", features = ["json"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+
+[workspace]

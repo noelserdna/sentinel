@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  tinymodel:
+    name: tinymodel (no_std integer inference)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup show   # installs the toolchain pinned in rust-toolchain.toml
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: crates/tinymodel
+      - run: cargo test --release --manifest-path crates/tinymodel/Cargo.toml
+      - name: builds for wasm32 without std
+        run: cargo build --release --target wasm32-unknown-unknown --manifest-path crates/tinymodel/Cargo.toml
+
+  models:
+    name: shipped models (hashes, native = Python)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup show
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: tools/guard-data
+      - name: model_id = Blake2b-256 of the bytes
+        run: |
+          test "$(b2sum -l 256 models/guard.tm01 | cut -d' ' -f1)" = 88971477072fc3cab6f6f8402924f6d3e86d8c8823fc91ba7917152546dece2f
+          test "$(b2sum -l 256 models/dex2.tm01 | cut -d' ' -f1)" = 384f40618327651207365e73a054c04bfaba4c50c69bc3ec7c584bcf83087829
+      - run: cargo test --release --manifest-path tools/guard-data/Cargo.toml
+
+  blueprints:
+    name: blueprint ${{ matrix.blueprint }} (Scrypto simulator)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        blueprint: [guarded-vault, dynamic-pool-v2, model-registry]
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup show
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: blueprints/${{ matrix.blueprint }}
+      - name: test
+        working-directory: blueprints/${{ matrix.blueprint }}
+        run: cargo test --release
+
+  python:
+    name: python tools
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m py_compile tools/py/*.py crates/tinymodel/tools/tm03.py
+      - name: TM03 synthetic vectors regenerate byte for byte
+        run: |
+          python crates/tinymodel/tools/tm03.py synth /tmp/tm03
+          for f in /tmp/tm03/*; do cmp "$f" "crates/tinymodel/testdata/tm03/$(basename "$f")"; done

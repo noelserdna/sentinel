@@ -1,0 +1,12 @@
+target/
+**/target/
+data/raw/
+data/*.csv
+data/*.npz
+data/*.csv.npz
+data/*.jsonl
+data/*.json
+data/*.tm01
+.venv/
+__pycache__/
+*.pyc

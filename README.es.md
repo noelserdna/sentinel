@@ -1,4 +1,5 @@
-<p align="center"><img src="assets/banner.svg" alt="Sentinel: modelos diminutos que montan guardia sobre bóvedas y pools, dentro del ledger" width="100%"></p>
+<p align="center"><img src="assets/banner.jpg" alt="A violet watchtower whose lime searchlight holds back a stream of coins escaping between vaults" width="100%">
+  <br><img src="assets/banner.svg" alt="Sentinel: modelos diminutos que montan guardia sobre bóvedas y pools, dentro del ledger" width="100%"></p>
 
 <p align="center">
   <img alt="Licencia: Apache-2.0" src="https://img.shields.io/badge/licencia-Apache--2.0-C8F03C?style=flat-square&labelColor=2A1846">
